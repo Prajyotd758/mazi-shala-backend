@@ -12,19 +12,29 @@ import usersRoutes from "./modules/user/user.routes.js";
 import adminRoutes from "./modules/admin/admin.routes.js";
 import videoRoutes from "./modules/video/video.routes.js";
 import resourceRoutes from "./modules/resource/resource.route.js";
+import paymentRoutes from "./modules/payments/payment.route.js";
+import { webhook } from "./modules/payments/payment.controller.js";
 
 const app = express();
 
 app.use(helmet());
 app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
+// after helmet and cors, BEFORE app.use(express.json()):
+app.post(
+  "/api/payments/webhook",
+  express.raw({ type: "application/json" }),
+  webhook
+);
 app.use(express.json());
 app.use(cookieParser());
 
+// with the other routes:
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/users", usersRoutes);
+app.use("/api", paymentRoutes);
 app.use("/api", videoRoutes);
 app.use("/api", resourceRoutes);
 app.use("/api", coursesRoutes);
