@@ -13,7 +13,7 @@ export async function uploadResource(file: Express.Multer.File) {
       AccessKey: process.env.BUNNY_STORAGE_KEY!,
       "Content-Type": "application/octet-stream",
     },
-    body: file.buffer,
+    body: new Uint8Array(file.buffer),
   });
   if (!r.ok) {
     console.error(
