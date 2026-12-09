@@ -89,7 +89,6 @@ export async function createCourse(
     createdBy: adminId,
     videos: videos.map((v, i) => ({ ...v, order: i + 1 })),
   });
-  console.log("SAVED:", JSON.stringify(doc.videos.map((v) => v.resources)));
   return doc;
 }
 

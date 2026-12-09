@@ -26,18 +26,10 @@ router.post(
   "/courses",
   ...admin,
   (req, _res, next) => {
-    console.log(
-      "RAW BODY:",
-      JSON.stringify(req.body.videos?.map((v: any) => v.resources))
-    );
     next();
   },
   validate(createCourseSchema),
   (req, _res, next) => {
-    console.log(
-      "AFTER ZOD:",
-      JSON.stringify(req.body.videos?.map((v: any) => v.resources))
-    );
     next();
   },
   c.create
