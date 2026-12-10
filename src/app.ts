@@ -17,8 +17,15 @@ import { webhook } from "./modules/payments/payment.controller.js";
 
 const app = express();
 
-app.use(helmet());
-app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
+const allowed = env.CLIENT_URL.split(",").map((s) => s.trim());
+
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+app.use(
+  cors({
+    origin: allowed,
+    credentials: true,
+  })
+);
 // after helmet and cors, BEFORE app.use(express.json()):
 app.post(
   "/api/payments/webhook",
