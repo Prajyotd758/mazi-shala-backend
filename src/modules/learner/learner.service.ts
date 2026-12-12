@@ -59,7 +59,8 @@ async function assertUnique(
 }
 
 export async function createLearner(data: z.infer<typeof createLearnerSchema>) {
-  const email = data.email.toLowerCase();
+  const email = data.email?.toLowerCase();
+  await assertUnique({ contact: data.contact, email });
   await assertUnique({ contact: data.contact, email });
   const password = await bcrypt.hash(data.password, 12);
   const user = await User.create({ ...data, email, password });
