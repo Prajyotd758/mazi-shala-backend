@@ -4,6 +4,7 @@ const userSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
     surname: { type: String, trim: true },
+    contact: { type: String, required: true, unique: true, trim: true },
     email: {
       type: String,
       unique: true,

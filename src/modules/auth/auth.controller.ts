@@ -19,6 +19,9 @@ export const logout = (_req: Request, res: Response) => {
     .json({ ok: true });
 };
 
+
+
+
 export const register = async (req: Request, res: Response) => {
   const { user, accessToken, refreshToken } = await auth.register(req.body);
   res

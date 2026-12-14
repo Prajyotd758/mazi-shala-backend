@@ -18,6 +18,21 @@ router.post("/auth/refresh", c.refresh);
 router.post("/auth/logout", c.logout);
 router.get("/auth/me", authenticateAdmin, c.me);
 
+// router.use((req, _res, next) => {
+//   console.log(
+//     "[admin]",
+//     req.method,
+//     req.originalUrl,
+//     "| auth header:",
+//     !!req.headers.authorization,
+//     "| cookies:",
+//     Object.keys(req.cookies ?? {}),
+//     "| origin:",
+//     req.headers.origin
+//   );
+//   next();
+// });
+
 router.use(authenticateAdmin);
 router.get("/learners", learner.list);
 router.post("/learners", validate(createLearnerSchema), learner.create);
