@@ -2,6 +2,7 @@ import { User } from "../users/user.model.js";
 import bcrypt from "bcryptjs";
 import { isValidObjectId } from "mongoose";
 import type { z } from "zod";
+import { Progress } from "../progress/progress.model.js"; // adjust path
 import { Course } from "../courses/course.model.js";
 import { Enrollment } from "../enrollment/enrollment.model.js";
 import { AppError } from "../../utils/AppError.js";
@@ -126,4 +127,18 @@ export async function unenroll(id: string, courseId: string) {
   const r = await Enrollment.deleteOne({ userId: id, courseId });
   if (!r.deletedCount) throw new AppError(404, "Enrollment not found");
   // progress is intentionally kept
+}
+
+
+export async function deleteLearner(id: string) {
+  checkId(id);
+  const user = await User.findById(id);
+  if (!user) throw new AppError(404, "Learner not found");
+  if (user.role === "admin") throw new AppError(403, "Cannot delete an admin");
+
+  await Promise.all([
+    Progress.deleteMany({ userId: id }),
+    Enrollment.deleteMany({ userId: id }),
+  ]);
+  await user.deleteOne();
 }

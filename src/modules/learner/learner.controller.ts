@@ -24,3 +24,8 @@ export const unenroll = async (req: Request, res: Response) => {
   await learner.unenroll(p(req, "id"), p(req, "courseId"));
   res.json({ ok: true });
 };
+
+export const remove = async (req: Request, res: Response) => {
+  await learner.deleteLearner(p(req, "id"));
+  res.json({ ok: true });
+};

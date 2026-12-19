@@ -38,6 +38,7 @@ router.get("/learners", learner.list);
 router.post("/learners", validate(createLearnerSchema), learner.create);
 router.get("/learners/:id", learner.getOne);
 router.patch("/learners/:id", validate(updateLearnerSchema), learner.update);
+router.delete("/learners/:id", learner.remove);
 router.post("/learners/:id/enroll", validate(enrollSchema), learner.enroll);
 router.delete("/learners/:id/enroll/:courseId", learner.unenroll);
 router.get("/dashboard", dashboard);
